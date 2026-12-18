@@ -91,6 +91,10 @@ pub fn start() {
                     // and `prefs.json`; a saved language replaces the browser's.
                     let (stored_ui, stored_prefs) = (stored(crate::prefs::UI_KEY), stored(crate::prefs::PREFS_KEY));
                     crate::prefs::restore(&mut app, stored_ui.as_deref(), stored_prefs.as_deref());
+                    // A shared demo URL selects its language even on a browser with saved preferences.
+                    if let Some(language) = query_param("lang").and_then(|tag| gridcraft_ui_egui::i18n::Language::parse(&tag)) {
+                        app.ui.language = language;
+                    }
                     let mut prefs = crate::prefs::PrefsSync::new(stored_ui, stored_prefs);
                     SheetApp::setup_context_for_language(&cc.egui_ctx, false, app.ui.language);
                     if let Some(bridge) = &app_bridge {
