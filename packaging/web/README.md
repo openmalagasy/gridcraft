@@ -51,6 +51,16 @@ location /gridcraft/ {
 
 Local test: `python3 -m http.server 8765` inside the folder, then open http://localhost:8765/.
 
+For the Malagasy demo, open [`?lang=mg&sample=sales`](?lang=mg&sample=sales) on the hosted
+site. A supported `lang` overrides the browser and saved interface language at startup, and
+the selection is saved as a preference.
+
+On the `openmalagasy/gridcraft` fork, pushes to `main` run **Malagasy preview**
+in GitHub Actions. The run offers Windows x64, Linux x86-64, Apple silicon macOS, and web
+downloads. With **Settings › Pages › Source** set to **GitHub Actions**, the `github-pages`
+environment allowing `main`, and repository variable `PUBLISH_MALAGASY_DEMO`
+set to `true`, it also deploys the [Malagasy demo](https://openmalagasy.github.io/gridcraft/?lang=mg&sample=sales).
+
 ## Embedding in a page (iframe)
 
 ```html

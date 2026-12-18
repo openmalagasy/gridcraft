@@ -121,6 +121,9 @@ Workbooks, clipboard exchange, and programmatic APIs retain canonical English sy
 
 ### Web
 
+[Try GridCraft in Malagasy](https://openmalagasy.github.io/gridcraft/?lang=mg&sample=sales)
+with a sample sales workbook.
+
 ```sh
 cd apps/gridcraft-web && trunk build --release     # → dist/web (serve it with any static server)
 cd apps/gridcraft-web && trunk serve --release     # http://127.0.0.1:8771  (?sample=sales opens a sample)
