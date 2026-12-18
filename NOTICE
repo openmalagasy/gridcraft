@@ -16,6 +16,9 @@ GridCraft's original assets and the UI's bundled egui font inputs are listed in 
 Builds made with craft-fonts (CRAFT_FONTS_DIR) also embed the fonts listed there under the SIL Open
 Font License 1.1.
 
+The Malagasy interface catalog includes translations from craft-i18n.
+Copyright (c) 2026 ArtCraft Team and the craft-i18n contributors.
+Redistributed under the MIT License (permission notice and disclaimer in LICENSE-MIT).
 
 The UI's egui-icons.ttf subset and emoji-icon-font.ttf fallback are provided by epaint_default_fonts
 and registered through egui's default font definitions. They derive from emoji-icon-font by

@@ -13,6 +13,11 @@ Cell text now uses shared Unicode bidi layout while retaining logical source ind
 
 ## Where we are (measured from source on `main`, after the 2026-10-10 merges)
 
+- **Malagasy interface (2026-12-18).** Select **Malagasy** in **File › Options › Interface
+  language** or on the **View** tab. With no saved language, a system language such as
+  `mg-MG` also selects it. The catalog reuses shared terminology from Craft i18n and
+  WordCraft. GridCraft-specific translations are a draft pending native-speaker review;
+  missing strings and function help fall back to English.
 - **Current state (2026-11-08).** The counts, labels and per-language rows in this section and in
   the Languages table are a snapshot from the dates given there; every language since added a
   catalog of its own (`crates/ui-egui/src/i18n/<code>.rs`, 18 languages besides English), and
