@@ -1462,6 +1462,164 @@ pub(super) fn translate(text: &str) -> Option<&'static str> {
         "— VBA project (preserved, not run)" => "— Tetikasa VBA (tazonina, tsy alefa)",
         "— {steps} steps" => "— Dingana {steps}",
         "€ Euro" => "€ Eoro",
+        "(Blanks)" => "(Banga)",
+        "(Select All)" => "(Fidina daholo)",
+        "(Select All Search Results)" => "(Fidina ny valin’ny fikarohana rehetra)",
+        "Add Watch (active cell)" => "Ampiana fanaraha-maso (sela iasana)",
+        "Allow Edit Ranges…" => "Avela ovaina ireo andian-tsela…",
+        "Available for column, bar, line, area and compatible combo charts." => {
+            "Azo atao amin’ny kisary tsanganana, bara, tsipika, velarana ary kisary mitambatra mifanentana."
+        }
+        "Bring Forward" => "Aroso sosona iray",
+        "Can't Undo" => "Tsy misy azo foanana",
+        "Macros preserved (not executed)" => "Voatahiry ny andian-baiko (tsy nalefa)",
+        "No comments on this sheet yet. Select a cell and choose New Comment." => {
+            "Tsy mbola misy fanehoan-kevitra amin’ity takelaka ity. Fidio ny sela iray, dia fidio ny «Fanehoan-kevitra vaovao»."
+        }
+        "No macros in this workbook" => "Tsy misy andian-baiko ato amin’ity bokin’asa ity",
+        "Reopen" => "Sokafana indray",
+        "Reply…" => "Valiana…",
+        "Resolve" => "Marihina fa voavaha",
+        "Resolved" => "Voavaha",
+        "Run Script" => "Alefa ny andian-baiko",
+        "Select a chart to format it." => "Mifidiana kisary hamolavolana ny endriny.",
+        "Send" => "Alefa",
+        "Send Backward" => "Ahemotra sosona iray",
+        "Table Name:" => "Anaran’ny tabilao:",
+        "The chart no longer exists." => "Tsy misy intsony ilay kisary.",
+        "There are no shapes, pictures or charts on this sheet." => "Tsy misy endrika na sary na kisary amin’ity takelaka ity.",
+        "Undo {action}" => "Foanana: {action}",
+        // Help text in the Function Arguments dialog.
+        "The condition a cell must meet: a number, an expression or text, such as 32, \">32\", B4 or \"apples\"." => {
+            "Ny fepetra tsy maintsy fenoin’ny sela: isa, fomba fiteny na soratra, ohatra 32, \">32\", B4 na \"apples\"."
+        }
+        "A range whose cells are tested against the criteria that follows it." => "Andian-tsela hojerena raha mahafeno ny fepetra manaraka azy.",
+        "A number, cell, range or expression to add. Text and logical values in ranges are skipped." => {
+            "Isa, sela, andian-tsela na fomba fiteny hatambatra. Tsy isaina ny soratra sy ny sanda lojika ao amin’ny andian-tsela."
+        }
+        "A number, cell or range to average. Text, logical values and blank cells in ranges are skipped." => {
+            "Isa, sela na andian-tsela hakana salan’isa. Tsy isaina ny soratra, ny sanda lojika ary ny sela banga ao amin’ny andian-tsela."
+        }
+        "A number, cell or range among which to find the largest number." => "Isa, sela na andian-tsela itadiavana ny isa lehibe indrindra.",
+        "A number, cell or range among which to find the smallest number." => "Isa, sela na andian-tsela itadiavana ny isa kely indrindra.",
+        "A value, cell or range whose numbers are counted." => "Sanda, sela na andian-tsela izay isaina ny isa ao aminy.",
+        "A value, cell or range whose non-blank entries are counted." => "Sanda, sela na andian-tsela izay isaina ny singa tsy banga ao aminy.",
+        "The condition to check: any value or expression that is TRUE or FALSE." => "Fepetra hojerena: sanda na fomba fiteny manome TRUE na FALSE.",
+        "The result when the condition is TRUE." => "Vokatra raha TRUE ny fepetra.",
+        "The result when the condition is FALSE. Left out, IF returns FALSE." => {
+            "Vokatra raha FALSE ny fepetra. Raha tsy omena, FALSE no averin’ny IF."
+        }
+        "The value, reference or expression to check for an error." => "Sanda, fanondroana na fomba fiteny hojerena raha misy lesoka.",
+        "The result when the value is an error, such as #N/A, #VALUE! or #DIV/0!." => {
+            "Vokatra raha lesoka ny sanda, ohatra #N/A, #VALUE! na #DIV/0!."
+        }
+        "The value, reference or expression to check for #N/A." => "Sanda, fanondroana na fomba fiteny hojerena raha #N/A.",
+        "The result when the value is #N/A." => "Vokatra raha #N/A ny sanda.",
+        "A condition that is TRUE or FALSE; the first one that is TRUE gives the result." => {
+            "Fepetra manome TRUE na FALSE; ny fepetra TRUE voalohany no mamaritra ny vokatra."
+        }
+        "The result when the condition before it is the first that is TRUE." => "Vokatra raha ny fepetra eo alohany no TRUE voalohany.",
+        "A condition, value or range that is TRUE or FALSE. AND is TRUE when all of them are." => {
+            "Fepetra, sanda na andian-tsela manome TRUE na FALSE. TRUE ny AND raha TRUE avokoa izy ireo."
+        }
+        "A condition, value or range that is TRUE or FALSE. OR is TRUE when any of them is." => {
+            "Fepetra, sanda na andian-tsela manome TRUE na FALSE. TRUE ny OR raha misy TRUE iray farafahakeliny."
+        }
+        "A value or expression that is TRUE or FALSE, to turn the other way round." => {
+            "Sanda na fomba fiteny manome TRUE na FALSE, hovadika ho ny mifanohitra aminy."
+        }
+        "The value to find in the first column of the table." => "Sanda hotadiavina ao amin’ny tsanganana voalohan’ny tabilao.",
+        "The table to search, with the values looked up in its first column." => {
+            "Tabilao hanaovana fikarohana; ao amin’ny tsanganana voalohany no itadiavana ny sanda."
+        }
+        "Which column of the table to return a value from; its first column is 1." => {
+            "Laharan’ny tsanganana hakana ny sanda; 1 ny tsanganana voalohany."
+        }
+        "FALSE finds an exact match. TRUE or left out finds the closest smaller value, which needs the first column sorted ascending." => {
+            "Ny FALSE dia mitady sanda mitovy tanteraka. Ny TRUE na sanda tsy omena dia mitady ny sanda kely kokoa akaiky indrindra; tsy maintsy milahatra miakatra ny tsanganana voalohany."
+        }
+        "The value to find in the first row of the table." => "Sanda hotadiavina ao amin’ny andalana voalohan’ny tabilao.",
+        "The table to search, with the values looked up in its first row." => {
+            "Tabilao hanaovana fikarohana; ao amin’ny andalana voalohany no itadiavana ny sanda."
+        }
+        "Which row of the table to return a value from; its first row is 1." => "Laharan’ny andalana hakana ny sanda; 1 ny andalana voalohany.",
+        "FALSE finds an exact match. TRUE or left out finds the closest smaller value, which needs the first row sorted ascending." => {
+            "Ny FALSE dia mitady sanda mitovy tanteraka. Ny TRUE na sanda tsy omena dia mitady ny sanda kely kokoa akaiky indrindra; tsy maintsy milahatra miakatra ny andalana voalohany."
+        }
+        "The value to search for." => "Sanda hotadiavina.",
+        "The row, column or array to search." => "Andalana, tsanganana na tabilao sanda hanaovana fikarohana.",
+        "The range or array to return a value from, as long as the lookup array." => {
+            "Andian-tsela na tabilao sanda hakana ny vokatra; mitovy halava amin’ilay itadiavana izy."
+        }
+        "What to return when nothing matches. Left out, the result is #N/A." => {
+            "Vokatra raha tsy misy mifanandrify. Raha tsy omena, dia #N/A no vokatra."
+        }
+        "0 or left out: exact match. -1: exact match or the next smaller value. 1: exact match or the next larger value. 2: wildcards *, ? and ~." => {
+            "0 na tsy omena: sanda mitovy tanteraka. -1: sanda mitovy na ny kely kokoa akaiky indrindra. 1: sanda mitovy na ny lehibe kokoa akaiky indrindra. 2: mari-pisolo *, ? ary ~."
+        }
+        "1 or left out: first to last. -1: last to first. 2: binary search of ascending values. -2: binary search of descending values." => {
+            "1 na tsy omena: hatramin’ny voalohany ka hatramin’ny farany. -1: avy any amin’ny farany mankany amin’ny voalohany. 2: fikarohana mizara roa amin’ny sanda milahatra miakatra. -2: amin’ny sanda milahatra midina."
+        }
+        "The value to find." => "Sanda hotadiavina.",
+        "The single row or column to search." => "Andalana na tsanganana iray hanaovana fikarohana.",
+        "1 or left out: the largest value up to the lookup value (sorted ascending). 0: an exact match. -1: the smallest value from the lookup value up (sorted descending)." => {
+            "1 na tsy omena: ny sanda lehibe indrindra tsy mihoatra ny sanda tadiavina (milahatra miakatra). 0: sanda mitovy tanteraka. -1: ny sanda kely indrindra tsy latsaka noho ny sanda tadiavina (milahatra midina)."
+        }
+        "The range or array to take a value from." => "Andian-tsela na tabilao sanda hakana ny sanda.",
+        "Which row to return, counting from 1; 0 returns the whole column." => {
+            "Laharan’ny andalana haverina, manomboka amin’ny 1; ny 0 dia mamerina ny tsanganana manontolo."
+        }
+        "Which column to return, counting from 1; 0 returns the whole row." => {
+            "Laharan’ny tsanganana haverina, manomboka amin’ny 1; ny 0 dia mamerina ny andalana manontolo."
+        }
+        "For a reference made of several areas, which area to use; the first is 1." => {
+            "Raha misy faritra maromaro ao amin’ny fanondroana, laharan’ny faritra hampiasaina; 1 ny voalohany."
+        }
+        "Which value to return, counting from 1." => "Laharan’ny sanda haverina, manomboka amin’ny 1.",
+        "A value, reference or expression to choose from." => "Sanda, fanondroana na fomba fiteny azo isafidianana.",
+        "The cells to count in." => "Sela hanaovana fanisana.",
+        "The cells tested against the criteria." => "Sela hojerena raha mahafeno ny fepetra.",
+        "The cells to add. Left out, the cells of the range are added." => {
+            "Sela hakana fitambarana. Raha tsy omena, ny sela ao amin’ilay andiana no atambatra."
+        }
+        "The cells to add." => "Sela hakana fitambarana.",
+        "The cells to average. Left out, the cells of the range are averaged." => {
+            "Sela hakana salan’isa. Raha tsy omena, ny sela ao amin’ilay andiana no hakana salan’isa."
+        }
+        "The cells to average." => "Sela hakana salan’isa.",
+        "The number to round." => "Isa hotombanana.",
+        "How many decimal places to round to: 0 rounds to a whole number, a negative number to tens, hundreds and so on." => {
+            "Isan’ny tarehimarika aorian’ny faingo hotazonina: 0 hahazoana isa feno, isa miiba hahazoana ampolony, anjatony, sns."
+        }
+        "The number to round away from zero." => "Isa hotombanana hihataka amin’ny aotra.",
+        "The number to round toward zero." => "Isa hotombanana hanakaiky ny aotra.",
+        "The number, date or time to format." => "Isa, daty na ora handrafetana endrika.",
+        "A number format as text, such as \"0.00\", \"#,##0\" or \"yyyy-mm-dd\"." => {
+            "Endrik’isa soratana ho soratra, ohatra \"0.00\", \"#,##0\" na \"yyyy-mm-dd\"."
+        }
+        "The year. A year from 0 to 1899 is counted from 1900." => "Taona. Ny isa 0 ka hatramin’ny 1899 dia ampiana 1900.",
+        "The month, 1 to 12. Months beyond that carry into the years after or before." => {
+            "Volana, 1 ka hatramin’ny 12. Ny sanda ivelan’izany dia afindra amin’ny taona manaraka na teo aloha."
+        }
+        "The day of the month. Days beyond the month carry into the months after or before." => {
+            "Andro ao anatin’ny volana. Ny sanda ivelan’ilay volana dia afindra amin’ny volana manaraka na teo aloha."
+        }
+        "A text, number, cell or range to join." => "Soratra, isa, sela na andian-tsela hatambatra.",
+        "A text, number or cell to join." => "Soratra, isa na sela hatambatra.",
+        "The text put between the joined values; it may be empty." => "Soratra apetraka anelanelan’ny sanda atambatra; azo avela ho banga.",
+        "TRUE leaves empty cells out; FALSE joins them too." => "Ny TRUE dia mandingana ny sela banga; ny FALSE kosa mampiditra azy ireo koa.",
+        "The text to take characters from." => "Soratra hakana tarehintsoratra.",
+        "How many characters to take from the start. Left out, 1." => "Isan’ny tarehintsoratra alaina avy eo am-piandohana. Raha tsy omena, dia 1.",
+        "How many characters to take from the end. Left out, 1." => "Isan’ny tarehintsoratra alaina avy any amin’ny farany. Raha tsy omena, dia 1.",
+        "The position of the first character to take; the text starts at 1." => {
+            "Toeran’ny tarehintsoratra voalohany alaina; manomboka amin’ny 1 ny soratra."
+        }
+        "How many characters to take." => "Isan’ny tarehintsoratra alaina.",
+        "The text whose characters are counted." => "Soratra izay isaina ny tarehintsoratra ao aminy.",
+        "The text to remove extra spaces from." => "Soratra hanesorana ny elanelana mihoatra.",
+        "A range or array whose items are multiplied with those of the others at the same position, then added." => {
+            "Andian-tsela na tabilao sanda izay ampitomboina amin’ireo singa mitovy toerana ao amin’ny hafa ny singa ao aminy, ary atambatra ireo vokatra."
+        }
         _ => return None,
     })
 }

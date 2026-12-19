@@ -19,6 +19,7 @@ mod it;
 mod ja;
 mod ko;
 mod mg;
+mod mg_functions;
 mod nl;
 mod pl;
 mod pt;
@@ -275,6 +276,7 @@ impl Language {
     fn function_help(self) -> Option<(HelpTable, HelpTable)> {
         match self {
             Self::Es => Some((es_functions::DESCRIPTIONS, es_functions::ARGUMENTS)),
+            Self::Mg => Some((mg_functions::DESCRIPTIONS, mg_functions::ARGUMENTS)),
             Self::PtBr => Some((pt_functions::DESCRIPTIONS, pt_functions::ARGUMENTS)),
             _ => None,
         }
