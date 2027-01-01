@@ -201,12 +201,14 @@ ny fikirakirana, safidy na diarin’ny kinova milamina izy.
 
 ```sh
 gridcraft-cli mcp                                              # mpizara MCP: varavarankely misokatra rehefa alefa ny mpiasa IA
-gridcraft-cli mcp --headless                                   # mpizara MCP tsy misy varavarankely
+gridcraft-cli mcp --headless --automation-read-root /path/to/project --automation-write-root /path/to/project/out
 gridcraft-cli eval '=XLOOKUP("b",{"a","b"},{1,2})'             # → 2
 gridcraft-cli run --sample budget --cmd 'home.bold={"range":"B4:F4"}' --out budget.xlsx
 gridcraft-cli cat budget.xlsx --range B4:F15                   # tabilao soratra voalahatra
 gridcraft-cli commands --search chart                          # ny baiko sy ny masontsivana miaraka aminy
 ```
+
+Tsy maintsy faritana ireo laha-tahiry roa efa misy mba hampiasana ny MCP tsy misy varavarankely.
 
 Manome fitaovana toy ny `read_range`, `write_range`, `set_cell`, `evaluate_formula`,
 `format_range`, `insert_chart`, `create_table`, `sort_range`, `filter` ary `execute_command`
@@ -303,10 +305,12 @@ rehefa mamantatra lesoka.
 
 ### macOS
 
+Raha misy `<arch>` ny anaran-drakitra dia fidio ny `aarch64` ho an’ny Apple silicon na `x86_64` ho an’ny Intel. Mety amin’izy roa ny `universal`.
+
 | Kinova | Rakitra | Fanamarihana |
 |---|---|---|
-| App ho an’ny Apple silicon sy Intel | `gridcraft-<ver>-macos-universal.dmg` | Voasonia sy nohamarinin’i Apple |
-| Rindran-baiko ho an’ny Apple silicon sy Intel | `gridcraft-cli-<ver>-macos-universal.zip` | Voasonia sy nohamarinin’i Apple |
+| App ho an’ny Apple silicon sy Intel | `gridcraft-<ver>-macos-<arch>.dmg` | Voasonia sy nohamarinin’i Apple |
+| Rindran-baiko ho an’ny Apple silicon sy Intel | `gridcraft-cli-<ver>-macos-<arch>.zip` | Voasonia sy nohamarinin’i Apple |
 
 ### Linux
 

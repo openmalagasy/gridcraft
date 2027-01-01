@@ -57,6 +57,8 @@ pub(crate) enum Command {
     #[command(after_help = EXIT_STATUS)]
     Functions(FunctionsArgs),
     /// Serve MCP on stdio: the open GridCraft window while agents may use it, otherwise a headless session
+    ///
+    /// Explicit headless sessions (--headless, --in, --sample, or --region) require both automation roots.
     #[command(after_help = EXIT_STATUS)]
     Mcp(McpArgs),
     /// Send one control-channel request to the running app
@@ -74,6 +76,9 @@ pub(crate) enum Command {
 
 #[derive(Args, Debug)]
 pub(crate) struct InfoArgs {
+    /// The region for date-text calculation (en-US by default)
+    #[arg(long, value_name = "TAG", value_parser = region_arg)]
+    pub(crate) region: Option<&'static gridcraft_engine::core::Region>,
     /// The workbook
     pub(crate) file: PathBuf,
     /// JSON alone on stdout
@@ -83,6 +88,9 @@ pub(crate) struct InfoArgs {
 
 #[derive(Args, Debug)]
 pub(crate) struct ConvertArgs {
+    /// The region for date-text calculation (en-US by default)
+    #[arg(long, value_name = "TAG", value_parser = region_arg)]
+    pub(crate) region: Option<&'static gridcraft_engine::core::Region>,
     /// The workbook to read
     pub(crate) input: PathBuf,
     /// The file to write (.xlsx, .csv, .tsv, .json, .html or .pdf)
@@ -97,6 +105,9 @@ pub(crate) struct ConvertArgs {
 
 #[derive(Args, Debug)]
 pub(crate) struct EvalArgs {
+    /// The region for date-text calculation (en-US by default)
+    #[arg(long, value_name = "TAG", value_parser = region_arg)]
+    pub(crate) region: Option<&'static gridcraft_engine::core::Region>,
     /// The formula; a leading `=` is optional
     #[arg(allow_hyphen_values = true)]
     pub(crate) formula: String,
@@ -116,6 +127,9 @@ pub(crate) struct EvalArgs {
 
 #[derive(Args, Debug)]
 pub(crate) struct CatArgs {
+    /// The region for date-text calculation (en-US by default)
+    #[arg(long, value_name = "TAG", value_parser = region_arg)]
+    pub(crate) region: Option<&'static gridcraft_engine::core::Region>,
     /// The workbook
     pub(crate) file: PathBuf,
     /// The range to print (default: the used range)
@@ -134,6 +148,9 @@ pub(crate) struct CatArgs {
 
 #[derive(Args, Debug)]
 pub(crate) struct CheckArgs {
+    /// The region for date-text calculation (en-US by default)
+    #[arg(long, value_name = "TAG", value_parser = region_arg)]
+    pub(crate) region: Option<&'static gridcraft_engine::core::Region>,
     /// Files to check, or folders to scan for .xlsx and .xlsm files
     #[arg(required = true, value_name = "FILE_OR_DIR")]
     pub(crate) inputs: Vec<PathBuf>,
@@ -146,6 +163,10 @@ pub(crate) struct CheckArgs {
     /// How many mismatches to list per file
     #[arg(long = "max-report", value_name = "N")]
     pub(crate) max_report: Option<usize>,
+}
+
+fn region_arg(text: &str) -> Result<&'static gridcraft_engine::core::Region, gridcraft_engine::EngineError> {
+    gridcraft_engine::find_region(text)
 }
 
 fn tolerance(text: &str) -> Result<f64, UsageError> {
@@ -163,6 +184,9 @@ pub(crate) enum RunStep {
 
 #[derive(Args, Debug)]
 pub(crate) struct RunArgs {
+    /// The region for date-text calculation (en-US by default)
+    #[arg(long, value_name = "TAG", value_parser = region_arg)]
+    pub(crate) region: Option<&'static gridcraft_engine::core::Region>,
     /// Start from this workbook
     #[arg(long = "in", value_name = "FILE", conflicts_with = "sample")]
     pub(crate) input: Option<PathBuf>,
@@ -215,6 +239,7 @@ impl RunArgs {
     }
 }
 
+/// Parse a single command step for `run --cmd`.
 fn command_step(text: &str) -> Result<Option<Step>, UsageError> {
     parse_command(text).map_err(UsageError::Cmd)
 }
@@ -250,6 +275,9 @@ pub(crate) struct FunctionsArgs {
 
 #[derive(Args, Debug)]
 pub(crate) struct McpArgs {
+    /// The region for date-text calculation; implies a headless session
+    #[arg(long, value_name = "TAG", value_parser = region_arg, conflicts_with_all = ["connect", "when_closed"])]
+    pub(crate) region: Option<&'static gridcraft_engine::core::Region>,
     /// Drive the app started with `gridcraft --control PORT` (deprecated: plain `mcp` finds the open window itself)
     #[arg(long, value_name = "PORT", conflicts_with_all = ["input", "sample", "headless", "when_closed", "read_root", "write_root"])]
     pub(crate) connect: Option<String>,
@@ -265,12 +293,19 @@ pub(crate) struct McpArgs {
     /// Serve a sample workbook (a headless session)
     #[arg(long, value_name = "NAME")]
     pub(crate) sample: Option<String>,
-    /// The folder agents may read files from; without it, no file is read
+    /// The folder agents may read files from (required with explicit headless mode)
     #[arg(long = "automation-read-root", value_name = "DIR", value_parser = root_path)]
     pub(crate) read_root: Option<PathBuf>,
-    /// The folder agents may save files to; without it, nothing is saved
+    /// The folder agents may save files to (required with explicit headless mode)
     #[arg(long = "automation-write-root", value_name = "DIR", value_parser = root_path)]
     pub(crate) write_root: Option<PathBuf>,
+}
+
+impl McpArgs {
+    /// Whether the command explicitly selects a session without a window.
+    pub(crate) fn is_headless(&self) -> bool {
+        self.headless || self.input.is_some() || self.sample.is_some() || self.region.is_some()
+    }
 }
 
 fn when_closed(text: &str) -> Result<WhenAppClosed, UsageError> {
@@ -336,6 +371,20 @@ pub(crate) fn parse(args: &[OsString]) -> Result<Cli, clap::Error> {
     if let (Command::Run(run), Some(("run", sub))) = (&mut cli.command, matches.subcommand()) {
         run.check(sub);
     }
+    if let Command::Mcp(mcp) = &cli.command
+        && mcp.is_headless()
+        && let Some(missing) = match (mcp.read_root.is_none(), mcp.write_root.is_none()) {
+            (true, true) => Some("--automation-read-root and --automation-write-root are missing"),
+            (true, false) => Some("--automation-read-root is missing"),
+            (false, true) => Some("--automation-write-root is missing"),
+            (false, false) => None,
+        }
+    {
+        return Err(Cli::command().error(
+            clap::error::ErrorKind::MissingRequiredArgument,
+            format!("headless MCP requires both --automation-read-root and --automation-write-root. {missing}."),
+        ));
+    }
     if let Command::SandboxCheck(check) = &cli.command
         && check.program.is_empty()
         && args.iter().any(|arg| arg == "--")
@@ -394,6 +443,29 @@ mod tests {
             root(mcp(&["--automation-read-root", "/selected", "--automation-write-root", "/selected"])),
             Some((Some("/selected".into()), Some("/selected".into())))
         );
+    }
+
+    /// Headless startup requires both roots, even when the mode is implied by another option.
+    #[test]
+    fn headless_mcp_requires_both_root_arguments() -> Result<(), String> {
+        let read = "--automation-read-root=/selected";
+        let write = "--automation-write-root=/selected/out";
+        for flags in [&["--headless"][..], &["--in", "book.xlsx"], &["--sample", "sales"], &["--region", "en-US"]] {
+            for (roots, missing) in [
+                (&[][..], "--automation-read-root and --automation-write-root are missing"),
+                (&[read][..], "--automation-write-root is missing"),
+                (&[write][..], "--automation-read-root is missing"),
+            ] {
+                let args: Vec<_> = std::iter::once("mcp").chain(flags.iter().chain(roots).copied()).map(OsString::from).collect();
+                let error = parse(&args).err().ok_or_else(|| format!("accepted {args:?} without both roots"))?;
+                assert_eq!(error.kind(), clap::error::ErrorKind::MissingRequiredArgument);
+                assert!(error.to_string().contains(missing), "{error}");
+            }
+            let mut complete = flags.to_vec();
+            complete.extend([read, write]);
+            assert!(mcp(&complete).is_some(), "{complete:?}");
+        }
+        Ok(())
     }
 
     /// Invalid policy options are usage errors, so nothing is installed or opened.

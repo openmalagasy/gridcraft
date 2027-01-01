@@ -121,9 +121,6 @@ Workbooks, clipboard exchange, and programmatic APIs retain canonical English sy
 
 ### Web
 
-[Try GridCraft in Malagasy](https://openmalagasy.github.io/gridcraft/?lang=mg&sample=sales)
-with a sample sales workbook.
-
 ```sh
 cd apps/gridcraft-web && trunk build --release     # → dist/web (serve it with any static server)
 cd apps/gridcraft-web && trunk serve --release     # http://127.0.0.1:8771  (?sample=sales opens a sample)
@@ -176,12 +173,14 @@ so a Nightly run never touches the stable app's settings, prefs or logs.
 
 ```sh
 gridcraft-cli mcp                                              # MCP server: the open window while AI agents are on
-gridcraft-cli mcp --headless                                   # MCP server without a window
+gridcraft-cli mcp --headless --automation-read-root /path/to/project --automation-write-root /path/to/project/out
 gridcraft-cli eval '=XLOOKUP("b",{"a","b"},{1,2})'             # → 2
 gridcraft-cli run --sample budget --cmd 'home.bold={"range":"B4:F4"}' --out budget.xlsx
 gridcraft-cli cat budget.xlsx --range B4:F15                   # aligned text table
 gridcraft-cli commands --search chart                          # every command and its params
 ```
+
+Headless MCP requires both automation roots, and both directories must already exist.
 
 The MCP server offers tools such as `read_range`, `write_range`, `set_cell`, `evaluate_formula`,
 `format_range`, `insert_chart`, `create_table`, `sort_range`, `filter` and `execute_command`
@@ -263,10 +262,12 @@ handling again for troubleshooting.
 
 ### macOS
 
+Choose `aarch64` for Apple silicon or `x86_64` for Intel wherever the filename uses `<arch>`. The `universal` download runs on either Mac.
+
 | Build | File | Notes |
 |---|---|---|
-| App, universal (Apple silicon + Intel) | `gridcraft-<ver>-macos-universal.dmg` | Signed and notarized |
-| Command-line tool, universal | `gridcraft-cli-<ver>-macos-universal.zip` | Signed and notarized |
+| App, Apple silicon or Intel | `gridcraft-<ver>-macos-<arch>.dmg` | Signed and notarized |
+| Command-line tool, Apple silicon or Intel | `gridcraft-cli-<ver>-macos-<arch>.zip` | Signed and notarized |
 
 ### Linux
 
