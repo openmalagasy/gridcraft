@@ -268,6 +268,7 @@ impl Language {
             | Self::Zh
             | Self::Ja
             | Self::Ko
+            | Self::Mg
             | Self::Hi
             | Self::Bn
             | Self::Mr
@@ -586,7 +587,7 @@ mod tests {
     /// Decimal separator for numeric UI fields matches each supported language's locale.
     #[test]
     fn ui_decimal_separator_matches_supported_languages() {
-        for language in [Language::En, Language::Zh, Language::Ja, Language::Ko].into_iter().chain(Language::INDIAN) {
+        for language in [Language::En, Language::Zh, Language::Ja, Language::Ko, Language::Mg].into_iter().chain(Language::INDIAN) {
             assert_eq!(language.ui_decimal_separator(), '.');
         }
 
